@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entre Nós | Saúde Sexual & Acolhimento Anônimo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #6d28d9;
+      --primary-light: #8b5cf6;
+      --pink: #ec4899;
+      --amber: #f59e0b;
+      --mint: #10b981;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --text: #0f172a;
+      --muted: #64748b;
+      --bg: #f5f3ff;
+      --card: #ffffff;
+      --border: #e9d5ff;
+      --gradient: linear-gradient(135deg, #6d28d9 0%, #db2777 100%);
+      --gradient-soft: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(109, 40, 217, 0.12) 0px, transparent 50%);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+      min-height: 100vh;
+    }
+
+    /* Topo Fixo */
+    header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.35rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.6px;
+    }
+
+    .brand-badge {
+      -webkit-text-fill-color: #fff;
+      background: var(--gradient);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+    }
+
+    .btn-panic {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.28);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-panic:hover {
+      transform: scale(1.04);
+      background: #dc2626;
+    }
+
+    /* Banner Hero */
+    .hero {
+      max-width: 780px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero-box {
+      background: var(--gradient);
+      color: #fff;
+      padding: 26px 24px;
+      border-radius: 24px;
+      box-shadow: 0 14px 30px rgba(109, 40, 217, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-box::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-box h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-box p {
+      font-size: 0.92rem;
+      opacity: 0.95;
+      max-width: 640px;
+    }
+
+    /* Navegação por Abas */
+    nav {
+      max-width: 780px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      nav { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab-btn {
+      padding: 12px 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--muted);
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Container Principal */
+    main {
+      max-width: 780px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: slideUp 0.28s ease; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(233, 213, 255, 0.9);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(109, 40, 217, 0.05);
+    }
+
+    h2 { font-size: 1.28rem; font-weight: 800; margin-bottom: 4px; color: var(--text); letter-spacing: -0.3px; }
+    h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 10px; }
+    p.subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+    /* Formulários */
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; color: var(--text); }
+    .optional-tag {
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--primary);
+      background: #ede9fe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.14);
+    }
+
+    textarea { resize: vertical; min-height: 95px; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .row { grid-template-columns: 1fr; }
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.24);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(219, 39, 119, 0.28);
+    }
+
+    .btn-helpful {
+      background: #f3f0ff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-helpful:hover, .btn-helpful.voted {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Alerta Urgente de Violência */
+    .alert-violence {
+      display: none;
+      background: var(--danger-bg);
+      border: 2px solid #fecaca;
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .alert-violence strong { color: var(--danger); display: block; margin-bottom: 4px; font-size: 0.98rem; }
+
+    /* Protocolo Gerado */
+    .protocol-box {
+      display: none;
+      background: var(--gradient-soft);
+      border: 2px dashed var(--primary-light);
+      padding: 18px;
+      border-radius: 18px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .protocol-code {
+      font-size: 1.65rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+      margin: 6px 0;
+    }
+
+    /* Cards de Perguntas / Mural / Espaços */
+    .qa-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .qa-item:hover { border-color: #cbd5e1; }
+    .qa-item:last-child { margin-bottom: 0; }
+
+    .badge {
+      display: inline-block;
+      background: #ede9fe;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge-violence {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .badge-mint {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .answer-box {
+      background: #ffffff;
+      border-left: 4px solid var(--mint);
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .prof-sig {
+      font-size: 0.8rem;
+      color: #059669;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Como Funciona & Indicadores Anti-Desinformação */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gradient);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .metric-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .metric-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gradient);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Painel Boas-Vindas */
+    .welcome-banner {
+      background: var(--gradient-soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .welcome-text h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .welcome-text p {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .verified-chip {
+      background: #fff;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.1);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .stat-number.pending { color: var(--pink); }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="brand">
+      <span class="brand-badge">💜</span> Entre Nós
+    </div>
+    <button class="btn-panic" onclick="saidaRapida()" title="Fecha esta página imediatamente (Atalho: ESC)">Sair Rápido (ESC)</button>
+  </header>
+
+  <!-- Banner Principal -->
+  <div class="hero">
+    <div class="hero-box">
+      <span class="hero-tag">✨ Encontros quinzenais • Escolas & Comunidade • 15 a 24 anos</span>
+      <h1>O que fica entre nós, fica seguro.</h1>
+      <p>Oficinas práticas em formato de encontros recorrentes com entrega de preservativos em escolas e espaços comunitários, conectadas a um canal anônimo com profissionais de saúde.</p>
+    </div>
+  </div>
+
+  <!-- Navegação das 4 Telas -->
+  <nav>
+    <button class="tab-btn active" onclick="mudarTela('tela-jovem', this)">💬 Área do Jovem</button>
+    <button class="tab-btn" onclick="mudarTela('tela-escola', this)">🏫 Espaços & Escolas</button>
+    <button class="tab-btn" onclick="mudarTela('tela-cadastro', this)">🩺 Sou Profissional</button>
+    <button class="tab-btn" onclick="mudarTela('tela-painel', this)">📥 Painel Profissional</button>
+  </nav>
+
+  <main>
+
+    <!-- ==========================================
+         TELA 1: ÁREA ANÔNIMA DO JOVEM
+         ========================================== -->
+    <section id="tela-jovem" class="screen active">
+      <div class="card">
+        <h2>Manda sua dúvida aqui 👇</h2>
+        <p class="subtitle">Sem login, sem nome e sem julgamento. Gênero e faixa etária são opcionais e separados.</p>
+
+        <form id="form-duvida" onsubmit="enviarDuvida(event)">
+          <div class="form-group">
+            <label for="tema">Qual o assunto?</label>
+            <select id="tema" onchange="verificarAlertaViolencia()" required>
+              <option value="Prevenção & Preservativos">🛡️ Prevenção & Preservativos</option>
+              <option value="ISTs & Exames">🧪 ISTs & Exames</option>
+              <option value="Consentimento & Relacionamentos">🤝 Consentimento & Relações</option>
+              <option value="Violência ou Abuso Sexual">🚨 Violência ou Abuso Sexual</option>
+              <option value="Corpo & Primeira Vez">✨ Corpo & Primeira Vez</option>
+            </select>
+          </div>
+
+          <!-- Gênero (cis, trans, não binário, etc.) e Faixa Etária Opcionais e Separados -->
+          <div class="row">
+            <div class="form-group">
+              <label for="genero">Gênero <span class="optional-tag">Opcional</span></label>
+              <select id="genero" onchange="verificarGeneroOutro()">
+                <option value="Prefiro não informar">Prefiro não informar</option>
+                <option value="Homem cis">Homem cis</option>
+                <option value="Mulher cis">Mulher cis</option>
+                <option value="Homem trans">Homem trans</option>
+                <option value="Mulher trans">Mulher trans</option>
+                <option value="Não binário">Não binário</option>
+                <option value="Agênero / Fluido">Agênero / Fluido</option>
+                <option value="Outro">Outro (especificar)</option>
+              </select>
+              <input
+                type="text"
+                id="genero-outro"
+                placeholder="Se quiser, digite como se identifica (opcional)"
+                style="display:none; margin-top:8px;"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="faixa-etaria">Faixa etária <span class="optional-tag">Opcional</span></label>
+              <select id="faixa-etaria">
+                <option value="Prefiro não informar">Prefiro não informar</option>
+                <option value="15 a 17 anos">15 a 17 anos</option>
+                <option value="18 a 21 anos">18 a 21 anos</option>
+                <option value="22 a 24 anos">22 a 24 anos</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Alerta Imediato caso selecione Violência -->
+          <div id="alerta-violencia" class="alert-violence">
+            <strong>Você não está sozinho(a) e a culpa nunca é sua.</strong>
+            Se aconteceu há menos de <b>72 horas</b>, procure uma UPA ou hospital público agora para tomar a <b>PEP (medicação gratuita que evita o HIV)</b> e prevenir ISTs/gravidez — não precisa de Boletim de Ocorrência.<br><br>
+            📞 Ajuda gratuita e sigilosa: <b>Disque 100</b> (todas as idades) | <b>180</b> (Mulheres) | <b>190</b> (Emergência).
+          </div>
+
+          <div class="form-group">
+            <label for="pergunta">Sua pergunta</label>
+            <textarea id="pergunta" placeholder="Escreva do seu jeito, sem vergonha..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label style="font-weight:500; display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--muted);">
+              <input type="checkbox" id="publica" checked style="width:auto; accent-color:var(--primary);" />
+              Deixar a resposta no mural anônimo para ajudar outros jovens
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary">Enviar Anonimamente 🔒</button>
+        </form>
+
+        <div id="box-protocolo" class="protocol-box">
+          <div style="font-weight:600;">Dúvida enviada! Guarde seu código para ler a resposta depois:</div>
+          <div id="codigo-gerado" class="protocol-code">#EN-000</div>
+          <small style="color:var(--muted);">Nenhum dado pessoal foi salvo.</small>
+        </div>
+      </div>
+
+      <!-- Consultar Protocolo -->
+      <div class="card">
+        <h3>🔍 Já perguntou? Veja sua resposta</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="input-protocolo" placeholder="Digite seu código (Ex: #EN-101)" />
+          <button class="btn-primary" style="width:auto;" onclick="consultarProtocolo()">Ver</button>
+        </div>
+        <div id="resultado-protocolo" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Mural Público -->
+      <div class="card">
+        <h3>💬 Mural Entre Nós (Respondidas)</h3>
+        <p class="subtitle">Dúvidas reais enviadas após os encontros nas escolas e espaços comunitários.</p>
+        <div id="mural-publico"></div>
+      </div>
+
+      <!-- Como o Projeto Funciona & Combate à Desinformação -->
+      <div class="card">
+        <h2>Como o Entre Nós funciona & combate a desinformação</h2>
+        <p class="subtitle">Unimos encontros práticos recorrentes em etapas com acompanhamento anônimo para medir e reduzir dúvidas geradas por boatos.</p>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num">1</div>
+            <h3>Encontros em etapas</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Ciclos de oficinas temáticas com dinâmicas em grupo, limites, prevenção e entrega de preservativos em escolas, CEUs, projetos esportivos e espaços comunitários.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">2</div>
+            <h3>Canal Anônimo + Profissional</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Pelo QR Code entregue no encontro, o jovem tira dúvidas íntimas sem exposição e recebe respostas verificadas por profissionais de saúde.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">3</div>
+            <h3>Radar Anti-Desinformação</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">O app agrupa perguntas repetidas por tema e registra se as respostas esclareceram o jovem — mostrando quais mitos precisam virar tema do próximo encontro.</p>
+          </div>
+        </div>
+
+        <h3>📊 Como o aplicativo vê se a desinformação está sendo resolvida</h3>
+        <div id="indicadores-desinformacao"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TELA 2: ESPAÇOS & ESCOLAS (AGENDAMENTO)
+         ========================================== -->
+    <section id="tela-escola" class="screen">
+      <div class="card">
+        <h2>Leve os Encontros Entre Nós para seu Espaço 📍</h2>
+        <p class="subtitle">Ciclos de encontros temáticos abertos a escolas e espaços comunitários com distribuição gratuita de preservativos via UBS.</p>
+
+        <form id="form-escola" onsubmit="cadastrarEscola(event)">
+          <div class="row">
+            <div class="form-group">
+              <label for="esc-nome">Nome da Escola ou Espaço Comunitário</label>
+              <input type="text" id="esc-nome" placeholder="Ex: CEU Jardim / E.E. Prof. Carlos Drummond" required />
+            </div>
+            <div class="form-group">
+              <label for="esc-tipo">Tipo de Espaço</label>
+              <select id="esc-tipo" required>
+                <option value="Escola Pública / Técnica">🏫 Escola Pública / Técnica</option>
+                <option value="Centro Comunitário / CEU">🏘️ Centro Comunitário / CEU</option>
+                <option value="Projeto Esportivo / ONG / Juventude">⚽ Projeto Esportivo / ONG / Juventude</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="esc-responsavel">Pessoa ou Coordenação Responsável</label>
+              <input type="text" id="esc-responsavel" placeholder="Ex: Coord. Ana Paula / Líder Comunitário João" required />
+            </div>
+            <div class="form-group">
+              <label for="esc-turno">Turno & Público (15 a 24 anos)</label>
+              <select id="esc-turno" required>
+                <option value="Manhã • Jovens (15-17 anos)">Manhã • Jovens (15-17 anos)</option>
+                <option value="Noite • Jovens & EJA (18-24 anos)">Noite • Jovens & EJA (18-24 anos)</option>
+                <option value="Tarde / Fim de Semana • Comunidade (15-24)">Tarde / Fim de Semana • Comunidade (15-24)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="esc-tema">Encontro / Tema Inicial</label>
+              <select id="esc-tema" required>
+                <option value="Encontro 1: Limites, Consentimento & Respeito">🤝 Encontro 1: Limites & Consentimento</option>
+                <option value="Encontro 2: Prevenção & Uso de Preservativos">🛡️ Encontro 2: Prevenção & Preservativos</option>
+                <option value="Encontro 3: Violência Sexual & Rede de Apoio">🚨 Encontro 3: Violência & Acolhimento</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="esc-insumos">Solicitar Kit de Preservativos (SUS)?</label>
+              <select id="esc-insumos" required>
+                <option value="Sim • Kit Completo (UBS Parceira)">Sim • Kit Completo (UBS Parceira)</option>
+                <option value="Apenas Encontros Educativos">Apenas Encontros Educativos</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Solicitar Ciclo de Encontros 📅</button>
+        </form>
+
+        <div id="feedback-escola" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- Espaços Agendados -->
+      <div class="card">
+        <h3>📅 Encontros Agendados (Escolas e Comunidade)</h3>
+        <p class="subtitle">Locais cadastrados no ciclo de oficinas com QR Code ativo.</p>
+        <div id="lista-escolas"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TELA 3: CADASTRO DO PROFISSIONAL
+         ========================================== -->
+    <section id="tela-cadastro" class="screen">
+      <div class="card">
+        <h2>Faça parte da rede de apoio 🩺</h2>
+        <p class="subtitle">Para proteger os jovens de 15 a 24 anos, validamos seu registro profissional antes de liberar o painel.</p>
+
+        <form onsubmit="cadastrarProfissional(event)">
+          <div class="form-group">
+            <label for="prof-nome">Nome Completo</label>
+            <input type="text" id="prof-nome" placeholder="Ex: Dra. Mariana Costa" required />
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="prof-area">Área de Atuação</label>
+              <select id="prof-area" required>
+                <option value="Enfermagem">Enfermagem (COREN)</option>
+                <option value="Medicina">Medicina (CRM)</option>
+                <option value="Psicologia">Psicologia (CRP)</option>
+                <option value="Serviço Social">Serviço Social (CRESS)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prof-registro">Número do Registro + UF</label>
+              <input type="text" id="prof-registro" placeholder="Ex: COREN-SP 458921" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-instituicao">UBS ou Liga Universitária Vinculada</label>
+            <input type="text" id="prof-instituicao" placeholder="Ex: UBS Vila Nova / Liga de Saúde Coletiva" required />
+          </div>
+
+          <button type="submit" class="btn-primary">Validar Registro e Acessar Painel</button>
+        </form>
+
+        <div id="feedback-cadastro" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TELA 4: PAINEL DO PROFISSIONAL COM BOAS-VINDAS
+         ========================================== -->
+    <section id="tela-painel" class="screen">
+      <div class="card">
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2 id="boas-vindas-nome">Olá, Dra. Helena Souza! 👋</h2>
+            <p>Que bom ter você no <strong>Entre Nós</strong>. Sua orientação acolhe e transforma vidas.</p>
+          </div>
+          <div id="badge-prof-ativo" class="verified-chip">✓ CRM-SP 198432</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="count-pendentes" class="stat-number pending">0</div>
+            <div class="stat-label">Dúvidas aguardando<br>sua resposta</div>
+          </div>
+          <div class="stat-card">
+            <div id="count-respondidas" class="stat-number">0</div>
+            <div class="stat-label">Jovens orientados<br>pela rede</div>
+          </div>
+        </div>
+
+        <h3>📥 Dúvidas enviadas após os encontros</h3>
+        <p class="subtitle">Responda com linguagem acessível, empática e livre de julgamentos.</p>
+
+        <div id="lista-pendentes"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const dadosIniciais = [
+      {
+        protocolo: "#EN-101",
+        tema: "Prevenção & Preservativos",
+        genero: "Prefiro não informar",
+        faixaEtaria: "15 a 17 anos",
+        pergunta: "Peguei camisinha no encontro da escola hoje, mas ouvi dizer que usar duas juntas protege mais. Isso é verdade?",
+        publica: true,
+        resposta: "É um mito bem comum! Usar duas camisinhas ao mesmo tempo aumenta o atrito entre elas e faz estourar mais fácil. O ideal é usar uma camisinha bem colocada (tirando o ar da pontinha) com lubrificante à base de água.",
+        profissional: "Enf. Carlos Mendes • COREN-SP 312904 (UBS Central)",
+        ajudas: 6,
+        votou: false
+      },
+      {
+        protocolo: "#EN-102",
+        tema: "Violência ou Abuso Sexual",
+        genero: "Homem cis",
+        faixaEtaria: "18 a 21 anos",
+        pergunta: "Sofri um abuso numa festa ano passado e nunca contei pra ninguém porque sou homem e achei que iriam rir de mim. Ainda posso buscar ajuda psicológica?",
+        publica: true,
+        resposta: "Com certeza. A violência sexual contra homens é silenciada pelo preconceito, mas não diminui sua dor nem sua masculinidade. Você tem direito a atendimento psicológico gratuito pelo SUS (CAPS ou UBS da sua região) sem julgamentos.",
+        profissional: "Psic. Beatriz Rocha • CRP 06/148920",
+        ajudas: 9,
+        votou: false
+      }
+    ];
+
+    const escolasIniciais = [
+      {
+        nome: "E.E. Prof. Paulo Freire",
+        tipo: "Escola Pública / Técnica",
+        responsavel: "Coord. Marcos Vinícius",
+        turno: "Manhã • Jovens (15-17 anos)",
+        tema: "Encontro 1: Limites & Consentimento",
+        insumos: "Sim • Kit Completo (UBS Parceira)",
+        status: "Ciclo Quinzenal Ativo"
+      },
+      {
+        nome: "CEU Jardim das Flores",
+        tipo: "Centro Comunitário / CEU",
+        responsavel: "Coletivo Jovem / Fernanda Lima",
+        turno: "Tarde / Fim de Semana • Comunidade (15-24)",
+        tema: "Encontro 2: Prevenção & Preservativos",
+        insumos: "Sim • Kit Completo (UBS Parceira)",
+        status: "Encontro Agendado"
+      }
+    ];
+
+    let duvidas = JSON.parse(localStorage.getItem("entreNosDuvidasV5")) || dadosIniciais;
+    let escolas = JSON.parse(localStorage.getItem("entreNosEscolasV5")) || escolasIniciais;
+    let profAtual = JSON.parse(localStorage.getItem("entreNosProfV5")) || {
+      nome: "Dra. Helena Souza",
+      registro: "CRM-SP 198432",
+      instituicao: "Programa Saúde na Escola & Comunidade"
+    };
+
+    function salvarDados() {
+      localStorage.setItem("entreNosDuvidasV5", JSON.stringify(duvidas));
+      localStorage.setItem("entreNosEscolasV5", JSON.stringify(escolas));
+    }
+
+    function mudarTela(idTela, botao) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(idTela).classList.add("active");
+      if (botao) botao.classList.add("active");
+      renderizarTudo();
+    }
+
+    function saidaRapida() {
+      window.location.replace("https://www.google.com");
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") saidaRapida();
+    });
+
+    function verificarAlertaViolencia() {
+      const tema = document.getElementById("tema").value;
+      const alerta = document.getElementById("alerta-violencia");
+      alerta.style.display = (tema === "Violência ou Abuso Sexual") ? "block" : "none";
+    }
+
+    function verificarGeneroOutro() {
+      const sel = document.getElementById("genero").value;
+      const outroInput = document.getElementById("genero-outro");
+      outroInput.style.display = (sel === "Outro") ? "block" : "none";
+      if (sel !== "Outro") outroInput.value = "";
+    }
+
+    function obterGeneroSelecionado() {
+      const sel = document.getElementById("genero").value;
+      if (sel === "Outro") {
+        const custom = document.getElementById("genero-outro").value.trim();
+        return custom || "Outro";
+      }
+      return sel;
+    }
+
+    function enviarDuvida(e) {
+      e.preventDefault();
+      const numero = Math.floor(200 + Math.random() * 799);
+      const protocolo = `#EN-${numero}`;
+
+      const novaDuvida = {
+        protocolo,
+        tema: document.getElementById("tema").value,
+        genero: obterGeneroSelecionado(),
+        faixaEtaria: document.getElementById("faixa-etaria").value,
+        pergunta: document.getElementById("pergunta").value,
+        publica: document.getElementById("publica").checked,
+        resposta: null,
+        profissional: null,
+        ajudas: 0,
+        votou: false
+      };
+
+      duvidas.unshift(novaDuvida);
+      salvarDados();
+
+      document.getElementById("codigo-gerado").innerText = protocolo;
+      document.getElementById("box-protocolo").style.display = "block";
+      document.getElementById("input-protocolo").value = protocolo;
+      document.getElementById("form-duvida").reset();
+      verificarAlertaViolencia();
+      verificarGeneroOutro();
+      renderizarTudo();
+    }
+
+    function consultarProtocolo() {
+      const busca = document.getElementById("input-protocolo").value.trim().toUpperCase();
+      const box = document.getElementById("resultado-protocolo");
+      const item = duvidas.find(d => d.protocolo === busca);
+
+      if (!item) {
+        box.innerHTML = `<p style="color:var(--danger); font-size:0.9rem; font-weight:600;">Código não encontrado. Tente #EN-101.</p>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="answer-box">
+          <span class="badge">${item.tema}</span>
+          <p style="margin-top:6px;"><strong>Sua dúvida:</strong> ${item.pergunta}</p>
+          ${item.resposta
+            ? `<p style="margin-top:8px;"><strong>Resposta:</strong> ${item.resposta}</p>
+               <div class="prof-sig">✓ ${item.profissional}</div>`
+            : `<p style="margin-top:8px; color:#d97706; font-weight:600;">⏳ Aguardando resposta de um profissional parceiro.</p>`
+          }
+        </div>
+      `;
+    }
+
+    function marcarUtil(protocolo) {
+      const item = duvidas.find(d => d.protocolo === protocolo);
+      if (item && !item.votou) {
+        item.ajudas += 1;
+        item.votou = true;
+        salvarDados();
+        renderizarTudo();
+      }
+    }
+
+    function cadastrarEscola(e) {
+      e.preventDefault();
+      const novaEscola = {
+        nome: document.getElementById("esc-nome").value,
+        tipo: document.getElementById("esc-tipo").value,
+        responsavel: document.getElementById("esc-responsavel").value,
+        turno: document.getElementById("esc-turno").value,
+        tema: document.getElementById("esc-tema").value,
+        insumos: document.getElementById("esc-insumos").value,
+        status: "Ciclo Agendado • QR Code Gerado"
+      };
+
+      escolas.unshift(novaEscola);
+      salvarDados();
+
+      document.getElementById("feedback-escola").innerHTML = `
+        <div class="answer-box">
+          <strong>Espaço cadastrado no ciclo Entre Nós! 🎉</strong><br>
+          A equipe de saúde e a liga parceira falarão com <b>${novaEscola.responsavel}</b> para iniciar os encontros e enviar os kits.
+        </div>
+      `;
+      document.getElementById("form-escola").reset();
+      renderizarTudo();
+    }
+
+    function cadastrarProfissional(e) {
+      e.preventDefault();
+      profAtual = {
+        nome: document.getElementById("prof-nome").value,
+        registro: document.getElementById("prof-registro").value,
+        instituicao: document.getElementById("prof-instituicao").value
+      };
+      localStorage.setItem("entreNosProfV5", JSON.stringify(profAtual));
+
+      document.getElementById("feedback-cadastro").innerHTML = `
+        <div class="answer-box">
+          <strong>Registro validado com sucesso!</strong><br>
+          Seja bem-vindo(a), ${profAtual.nome}. Clique na aba <b>📥 Painel Profissional</b> para começar.
+        </div>
+      `;
+      renderizarTudo();
+    }
+
+    function responderDuvida(protocolo) {
+      const textarea = document.getElementById(`resp-${protocolo}`);
+      const texto = textarea.value.trim();
+      if (!texto) return alert("Escreva uma resposta antes de publicar.");
+
+      const item = duvidas.find(d => d.protocolo === protocolo);
+      if (item) {
+        item.resposta = texto;
+        item.profissional = `${profAtual.nome} • ${profAtual.registro} (${profAtual.instituicao})`;
+        salvarDados();
+        renderizarTudo();
+      }
+    }
+
+    function montarBadgesPerfil(d) {
+      const partes = [];
+      if (d.genero && d.genero !== "Prefiro não informar") partes.push(d.genero);
+      if (d.faixaEtaria && d.faixaEtaria !== "Prefiro não informar") partes.push(d.faixaEtaria);
+      if (partes.length === 0) return "";
+      return `<span class="badge" style="background:#e2e8f0; color:#475569;">${partes.join(" • ")}</span>`;
+    }
+
+    function renderizarIndicadoresDesinformacao() {
+      const total = duvidas.length || 1;
+      const respondidas = duvidas.filter(d => d.resposta).length;
+      const totalAjudas = duvidas.reduce((acc, d) => acc + (d.ajudas || 0), 0);
+      const pctRespondidas = Math.round((respondidas / total) * 100);
+
+      const contagemTemas = {};
+      duvidas.forEach(d => {
+        contagemTemas[d.tema] = (contagemTemas[d.tema] || 0) + 1;
+      });
+
+      const temasOrdenados = Object.entries(contagemTemas).sort((a, b) => b[1] - a[1]);
+
+      const barrasHtml = temasOrdenados.map(([tema, qtd]) => {
+        const pct = Math.min(100, Math.round((qtd / total) * 100));
+        return `
+          <div class="metric-row">
+            <div class="metric-top">
+              <span>${tema}</span>
+              <span>${qtd} ${qtd === 1 ? "dúvida" : "dúvidas"} (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("indicadores-desinformacao").innerHTML = `
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          <b>${pctRespondidas}%</b> das dúvidas têm resposta validada por profissional e <b>${totalAjudas}</b> marcações de "esclareceu minha dúvida". Temas com maior volume de perguntas viram foco dos próximos encontros para cortar boatos na raiz:
+        </p>
+        ${barrasHtml}
+      `;
+    }
+
+    function renderizarTudo() {
+      document.getElementById("boas-vindas-nome").innerText = `Olá, ${profAtual.nome}! 👋`;
+      document.getElementById("badge-prof-ativo").innerText = `✓ ${profAtual.registro} • ${profAtual.instituicao}`;
+
+      const respondidas = duvidas.filter(d => d.resposta);
+      const pendentes = duvidas.filter(d => !d.resposta);
+
+      document.getElementById("count-pendentes").innerText = pendentes.length;
+      document.getElementById("count-respondidas").innerText = respondidas.length;
+
+      const mural = document.getElementById("mural-publico");
+      const publicas = respondidas.filter(d => d.publica);
+      mural.innerHTML = publicas.map(d => `
+        <div class="qa-item">
+          <span class="badge ${d.tema.includes('Violência') ? 'badge-violence' : ''}">${d.tema}</span>
+          ${montarBadgesPerfil(d)}
+          <p style="margin-top:6px; font-weight:700;">"${d.pergunta}"</p>
+          <div class="answer-box">
+            ${d.resposta}
+            <div class="prof-sig">✓ ${d.profissional}</div>
+            <div style="margin-top:10px; display:flex; align-items:center; gap:8px;">
+              <button class="btn-helpful ${d.votou ? 'voted' : ''}" onclick="marcarUtil('${d.protocolo}')">
+                ${d.votou ? '✓ Esclareceu minha dúvida' : '👍 Isso esclareceu?'} (${d.ajudas || 0})
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const listaEscolas = document.getElementById("lista-escolas");
+      listaEscolas.innerHTML = escolas.map(esc => `
+        <div class="qa-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <strong style="font-size:1rem; color:var(--text);">📍 ${esc.nome}</strong>
+            <span class="badge badge-mint">✓ ${esc.status}</span>
+          </div>
+          <div style="font-size:0.86rem; color:var(--muted); margin-bottom:6px;">
+            ${esc.tipo} • 👤 ${esc.responsavel} • 🕒 ${esc.turno}
+          </div>
+          <div>
+            <span class="badge">${esc.tema}</span>
+            <span class="badge" style="background:#fce7f3; color:#be185d;">📦 ${esc.insumos}</span>
+          </div>
+        </div>
+      `).join("");
+
+      const painel = document.getElementById("lista-pendentes");
+      if (pendentes.length === 0) {
+        painel.innerHTML = `
+          <div style="text-align:center; padding:24px 12px; background:#f8fafc; border-radius:16px; border:1px dashed #cbd5e1;">
+            <p style="font-weight:700; color:var(--text); margin-bottom:4px;">🎉 Nenhuma dúvida pendente no momento!</p>
+            <p style="font-size:0.88rem; color:var(--muted);">Envie uma dúvida na <b>Área do Jovem</b> para ver ela aparecer aqui instantaneamente.</p>
+          </div>
+        `;
+      } else {
+        painel.innerHTML = pendentes.map(d => `
+          <div class="qa-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+              <div>
+                <span class="badge ${d.tema.includes('Violência') ? 'badge-violence' : ''}">${d.tema}</span>
+                ${montarBadgesPerfil(d)}
+              </div>
+              <small style="font-weight:800; color:var(--primary);">${d.protocolo}</small>
+            </div>
+            <p style="margin:8px 0; font-weight:700;">"${d.pergunta}"</p>
+            <textarea id="resp-${d.protocolo}" placeholder="Escreva uma resposta acolhedora e direta..."></textarea>
+            <button class="btn-primary" style="margin-top:8px;" onclick="responderDuvida('${d.protocolo}')">Publicar Resposta Verificada</button>
+          </div>
+        `).join("");
+      }
+
+      renderizarIndicadoresDesinformacao();
+    }
+
+    renderizarTudo();
+  </script>
+</body>
+</html>
